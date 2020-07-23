@@ -2,6 +2,20 @@ This page helps you to solve a few common issues with IHP. Longterm we should fi
 
 In case your problem cannot be solved with the steps on this page, [join our awesome gitter community](https://gitter.im/digitallyinduced/ihp?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge). We're happy to help!
 
+# Makefile:7: /../lib/IHP/Makefile.dist: No such file or directory
+
+**Problem:**
+
+Somehow the project was not correctly linked with IHP and now the project Makefile is unable to access some IHP files it needs.
+
+**Solution:**
+
+Run this command to fix the missing link:
+
+```
+nix-shell --run 'make build/ihp-lib'
+```
+
 # Running `ihp-new` builds a lot of haskell packages and takes hours to complete
 
 **Problem:**
