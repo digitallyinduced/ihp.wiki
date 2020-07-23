@@ -16,6 +16,33 @@ Run this command to fix the missing link:
 nix-shell --run 'make build/ihp-lib'
 ```
 
+**If this is not working:** Please run `which RunDevServer`. If this returns `RunDevServer not found`, this indicates that `direnv` (which has been installed by `ihp-new`) is not loading the `.envrc` file of the 
+
+To solve this, run the following commands:
+
+**Bash Users**
+
+```bash
+echo 'eval "$(direnv hook bash)"' >> ~/.bashrc
+```
+
+**ZSH Users (default on macOS)**
+
+```bash
+echo 'eval "$(direnv hook zsh)"' >> ~/.zshrc
+```
+
+Other shells: [take a look at the direnv documentation](https://direnv.net/#README).
+
+After that restart your terminal. Then run the following command again to fix the missing link:
+
+```
+nix-shell --run 'make build/ihp-lib'
+```
+
+Now this should succeed.
+
+
 # Running `ihp-new` builds a lot of haskell packages and takes hours to complete
 
 **Problem:**
