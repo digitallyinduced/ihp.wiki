@@ -79,3 +79,42 @@ error: file '/build/db/.s.PGSQL.5432' has an unsupported type
 This happens because nix cannot deal the postgres unix socket which is in `build/db`. Usually this happens when the dev server of IHP is still running. Stop your IHP dev server and then try again.
 
 When the dev server is not running, check that you have no postgres processes belonging to this unix socket running anymore. In case there are no processes running anymore, try to remove the file via `rm -f`.
+
+# `Unbound implicit parameter (?modelContext::ModelContext)`
+
+Full error message looks like this:
+
+```bash
+MyModule.hs:7:29: error:
+    * Unbound implicit parameter (?modelContext::ModelContext)
+        arising from a use of `fetch'
+    * In the second argument of `(|>)', namely `fetch'
+      In a stmt of a 'do' block: users <- query @User |> fetch
+      In the expression:
+        do users <- query @User |> fetch
+           return users
+  |
+7 |     users <- query @User |> fetch
+```
+
+**Problem:**
+
+IHP uses [an implicit parameter](https://ocharles.org.uk/posts/2014-12-11-implicit-params.html) called `?modelContext` to pass around the database connection. The `?` question mark is part of the variable name. When you do a database query from a helper function outside of your controller actions the database connection needs to be passed to your function. This works automatically because it's an implicit parameter but needs to be specified inside your type signature.
+
+**Solution:**
+
+Add `(?modelContext :: ModelContext) =>` to the start of your type signature.
+
+```haskell
+-- OLD:
+fetchUser :: Text -> IO [User]
+fetchUser name = do
+    users <- query @User |> fetch
+    return users
+
+-- NEW:
+fetchUser :: (?modelContext :: ModelContext) => Text -> IO [User]
+fetchUser name = do
+    users <- query @User |> fetch
+    return users
+```
