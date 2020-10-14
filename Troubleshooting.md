@@ -2,6 +2,16 @@ This page helps you to solve a few common issues with IHP. Longterm we should fi
 
 In case your problem cannot be solved with the steps on this page, [join our awesome gitter community](https://gitter.im/digitallyinduced/ihp?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge). We're happy to help!
 
+# Auto Troubleshooting
+
+Run this to automatically check for the most common IHP issues:
+
+```bash
+curl https://raw.githubusercontent.com/digitallyinduced/ihp/master/Troubleshoot/ihp-troubleshoot | bash
+```
+
+It will tell you what is wrong and the steps you need to do to fix it.
+
 # Makefile:7: /../lib/IHP/Makefile.dist: No such file or directory
 
 **Problem:**
