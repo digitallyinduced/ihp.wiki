@@ -145,6 +145,8 @@ fatal: not a git repository (or any of the parent directories): .git
 error: program 'git' failed with exit code 128
 ```
 
+**Solution:**
+
 If you have a "fresh" nix install, this can be solved by removing your `~/.cache/nix` directory completely.
 
 ```bash
