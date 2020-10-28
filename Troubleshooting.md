@@ -128,3 +128,28 @@ fetchUser name = do
     users <- query @User |> fetch
     return users
 ```
+
+
+# Creating a new IHP project with ihp-new yields git error
+
+**Problem:**
+
+When you followed the steps as described on the getting started page (i.e. installing nix and ihp) but one of the steps
+erred during installation (e.g. connection issues, privileges not set correctly) the cache utilized by nix might not
+be properly initialized. This can manifest itself as a git error (output below) when running `ihp-new <project-name>`.
+
+```bash
+We will now create your project. This may take up to 30 seconds.
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+error: program 'git' failed with exit code 128
+```
+
+If you have a "fresh" nix install, this can be solved by removing your `~/.cache/nix` directory completely.
+
+```bash
+rm -rf ~/.cache/nix
+```
+
+After removing your nix cache, running `ihp-new <project-name>` will remain silent for a while since it will
+re-cache a substantial number of nix dependencies.
