@@ -7,7 +7,7 @@ In case your problem cannot be solved with the steps on this page, [join our awe
 Run this to automatically check for the most common IHP issues:
 
 ```bash
-curl https://raw.githubusercontent.com/digitallyinduced/ihp/master/Troubleshoot/ihp-troubleshoot | bash
+curl --silent https://raw.githubusercontent.com/digitallyinduced/ihp/master/Troubleshoot/ihp-troubleshoot | python3
 ```
 
 It will tell you what is wrong and the steps you need to do to fix it.
